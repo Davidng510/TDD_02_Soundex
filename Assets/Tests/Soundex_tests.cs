@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
@@ -47,5 +48,13 @@ public class Soundex_tests
     public void combinesDuplicateEncodings()
     {
         Assert.AreEqual("A123", s.Encode("Abfcgdt"));
+    }
+
+    [TestCase("José")]
+    [TestCase("Muñoz")]
+    [TestCase("Müller")]
+    public void HandlesNonAsciiCharacter_ThrowsArgumentException(string name)
+    {
+        Assert.Throws<ArgumentException>(() => s.Encode(name));
     }
 }
