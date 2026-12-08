@@ -63,4 +63,10 @@ public class Soundex_tests
     {
         Assert.AreEqual("T522", s.Encode("Tymczak"));
     }
+
+    [Test]
+    public void Encode_Pfister_ReturnsP236()
+    {
+        Assert.AreEqual("P236", s.Encode("Pfister"));
+    }
 }
