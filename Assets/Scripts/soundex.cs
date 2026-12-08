@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace MXR_NovasGarcia_David{
@@ -9,6 +10,18 @@ public class Soundex
     public string Encode(string word)
     {
        
+        foreach (char character in word)
+{
+            // ASCII de 7 bits solo contiene valores entre 0 y 127.
+            if (character > 127)
+            {
+                throw new ArgumentException(
+                    "La palabra contiene caracteres fuera de ASCII.",
+                    nameof(word)
+                );
+            }
+        }
+
         // Nos quedamos con la inicial
         var encoded = word.Substring(0, 1);
 
