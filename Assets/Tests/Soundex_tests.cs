@@ -1,11 +1,5 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using NUnit.Framework;
-using UnityEditor.PackageManager.Requests;
-using UnityEngine;
-using UnityEngine.TestTools;
-
 using MXR_NovasGarcia_David;
 
 public class Soundex_tests
@@ -18,7 +12,6 @@ public class Soundex_tests
         s = new Soundex();
     }
 
-    // A Test behaves as an ordinary method
     [Test]
     public void SoundexSimplePasses()
     {
@@ -27,7 +20,7 @@ public class Soundex_tests
     }
 
     [Test]
-    public void Replace_Consonansts_SpecifiedDigits()
+    public void Replace_Consonants_SpecifiedDigits()
     {
         Assert.AreEqual("A100", s.Encode("Ab"));
     }
@@ -58,24 +51,6 @@ public class Soundex_tests
         Assert.Throws<ArgumentException>(() => s.Encode(name));
     }
     
-    // [Test]
-    // public void Encode_Tymczak_ReturnsT522()
-    // {
-    //     Assert.AreEqual("T522", s.Encode("Tymczak"));
-    // }
-
-    // [Test]
-    // public void Encode_Pfister_ReturnsP236()
-    // {
-    //     Assert.AreEqual("P236", s.Encode("Pfister"));
-    // }
-
-    // [Test]
-    // public void Encode_Honeyman_ReturnsH555()
-    // {
-    //     Assert.AreEqual("H555", s.Encode("Honeyman"));
-    // }
-
     [TestCase("Tymczak", ExpectedResult = "T522")]
     [TestCase("Pfister", ExpectedResult = "P236")]
     [TestCase("Honeyman", ExpectedResult = "H555")]

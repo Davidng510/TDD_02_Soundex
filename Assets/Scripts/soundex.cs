@@ -63,7 +63,6 @@ public class Soundex
         if (word.Length == 0) return "";
 
         string encoding = "";
-        // char lastDigit = '-';
 
         foreach (var letter in word)
         {
