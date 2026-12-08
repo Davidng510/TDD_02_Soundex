@@ -26,7 +26,7 @@ public class Soundex
         var encoded = word.Substring(0, 1);
 
         var end = tail(word);
-        var rest = encodedDigits(end);
+        var rest = encodedDigits(end, word[0]);
         return zeropad(encoded + rest);
     }
 
@@ -55,13 +55,15 @@ public class Soundex
         }
     }
 
-    public static string encodedDigits(string word)
+    public static string encodedDigits(string word, char firstLetter)
     {
+        var firstDigit = encodedDigit(char.ToLower(firstLetter));
+        char lastDigit = firstDigit.Length == 1 ? firstDigit[0] : '-';
         
         if (word.Length == 0) return "";
 
         string encoding = "";
-        char lastDigit = '-';
+        // char lastDigit = '-';
 
         foreach (var letter in word)
         {
