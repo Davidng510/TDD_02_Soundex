@@ -57,4 +57,10 @@ public class Soundex_tests
     {
         Assert.Throws<ArgumentException>(() => s.Encode(name));
     }
+    
+    [Test]
+    public void Encode_Tymczak_ReturnsT522()
+    {
+        Assert.AreEqual("T522", s.Encode("Tymczak"));
+    }
 }
