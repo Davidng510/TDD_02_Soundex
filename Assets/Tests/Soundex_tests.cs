@@ -69,4 +69,10 @@ public class Soundex_tests
     {
         Assert.AreEqual("P236", s.Encode("Pfister"));
     }
+
+    [Test]
+    public void Encode_Honeyman_ReturnsH555()
+    {
+        Assert.AreEqual("H555", s.Encode("Honeyman"));
+    }
 }
