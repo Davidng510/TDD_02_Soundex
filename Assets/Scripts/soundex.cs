@@ -39,7 +39,7 @@ public class Soundex
     {
         var table = new Dictionary<char, string>
         {  {'b', "1"}, {'f', "1"}, {'p', "1"}, {'v', "1"},
-                    {'c', "2"}, {'g', "2"}, {'j', "2"}, {'k', "2"}, {'q', "2"},
+                    {'c', "2"}, {'g', "2"}, {'j', "2"}, {'k', "2"}, {'q', "2"}, {'s', "2"}, {'x', "2"}, {'z', "2"},
                     {'d', "3"}, {'t', "3"},
                     {'l', "4"},
                     {'m', "5"}, {'n', "5"},
@@ -66,6 +66,15 @@ public class Soundex
         foreach (var letter in word)
         {
             if (encoding.Length == MaxLength - 1) break;
+
+            // Ignoramos las vocales
+            if ("aeiou".Contains(letter))
+            {
+                // Reiniciamos el último dígito para que no se combinen los dígitos de consonantes separadas por vocales
+                lastDigit = '-';
+                continue;
+            }
+
             var computedDigit = encodedDigit(letter);
             // var computedChar = computedDigit.Length == 1 ? computedDigit[0] : '-';
             char computedChar;
