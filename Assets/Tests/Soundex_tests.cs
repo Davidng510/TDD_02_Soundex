@@ -58,21 +58,30 @@ public class Soundex_tests
         Assert.Throws<ArgumentException>(() => s.Encode(name));
     }
     
-    [Test]
-    public void Encode_Tymczak_ReturnsT522()
-    {
-        Assert.AreEqual("T522", s.Encode("Tymczak"));
-    }
+    // [Test]
+    // public void Encode_Tymczak_ReturnsT522()
+    // {
+    //     Assert.AreEqual("T522", s.Encode("Tymczak"));
+    // }
 
-    [Test]
-    public void Encode_Pfister_ReturnsP236()
-    {
-        Assert.AreEqual("P236", s.Encode("Pfister"));
-    }
+    // [Test]
+    // public void Encode_Pfister_ReturnsP236()
+    // {
+    //     Assert.AreEqual("P236", s.Encode("Pfister"));
+    // }
 
-    [Test]
-    public void Encode_Honeyman_ReturnsH555()
+    // [Test]
+    // public void Encode_Honeyman_ReturnsH555()
+    // {
+    //     Assert.AreEqual("H555", s.Encode("Honeyman"));
+    // }
+
+    [TestCase("Tymczak", ExpectedResult = "T522")]
+    [TestCase("Pfister", ExpectedResult = "P236")]
+    [TestCase("Honeyman", ExpectedResult = "H555")]
+    public string Encode_WordUsingRuleThree_ReturnsExpectedSoundexCode(
+        string word)
     {
-        Assert.AreEqual("H555", s.Encode("Honeyman"));
+        return s.Encode(word);
     }
 }
